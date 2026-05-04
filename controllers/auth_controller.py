@@ -4,7 +4,7 @@ from app.models.auth import Authentication
 from app.utils.hashing import hash_password
 from app.services.auth_service import login
 
-# ✅ SIGNUP
+
 def signup_user(db: Session, username: str, password: str):
     
     # Check duplicate user
@@ -31,7 +31,6 @@ def signup_user(db: Session, username: str, password: str):
     return {"message": "User created successfully"}
 
 
-# ✅ LOGIN
 def login_user(db: Session, username: str, password: str):
     token = login(db, username, password)
 
