@@ -7,13 +7,13 @@ from app.controllers import auth_controller
 router = APIRouter(prefix="/auth", tags=["Auth"])
 
 
-# 🔐 SIGNUP
+
 @router.post("/signup")
 def signup(data: AuthSchema, db: Session = Depends(get_db)):
     return auth_controller.signup_user(db, data.username, data.password)
 
 
-# 🔑 LOGIN
+
 @router.post("/login")
 def login(data: AuthSchema, db: Session = Depends(get_db)):
     return auth_controller.login_user(db, data.username, data.password)
